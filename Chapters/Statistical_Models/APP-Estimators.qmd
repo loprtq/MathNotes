@@ -22,15 +22,20 @@ The maximum likelihood estimator (MLE) is obtained by maximizing the (log-)likel
 
 
 ## Sandwich Estimator {#sec-Sandwich_Estimator}
-The sandwich estimator
+The sandwich estimator gets its name from the structure of the asymptotic variance, which resembles a sandwich with the "bread" on the outside and the "meat" in the middle. This estimator is particularly useful when the model may be misspecified, as it provides a robust estimate of the variance. It combines the empirical variability of the data (the "meat") with the curvature of the likelihood (the "bread").
 
-Under the central limit theorem
+The sandwich estimator is derived under the central limit theorem, which states that the maximum likelihood estimator (see @sec-Maximum_Likelihood_Estimation) is asymptotically normal. What this means is that as the sample size $n$ increases, the distribution of the estimate $\hat{\theta}$ approaches a normal distribution with mean $\theta$ and variance $n^{-1} \cdot S(\theta)$:
 $$
-\sqrt{n}\left(\hat{\theta} - \theta\right) \xrightarrow{d} \Nd{0, V(\theta)}
+\left(\hat{\theta} - \theta\right) \xrightarrow{d} \Nd{0, \frac{S(\theta)}{n}}
 $$
 
+The sandwich estimator and its components are given by
 $$
-V(\theta) = A(\theta)^{-1} B(\theta) A(\theta)^{-1}
+\begin{aligned}
+    S(\theta) &= B(\theta)^{-1} \cdot M(\theta) \cdot B(\theta)^{-1} \\
+    B(\theta) &= \E{-\frac{\partial^2}{\partial \theta^2} \ell(\theta)} \\
+    M(\theta) &= \Var{\frac{\partial}{\partial \theta} \ell(\theta)}
+\end{aligned}
 $$
 
 
