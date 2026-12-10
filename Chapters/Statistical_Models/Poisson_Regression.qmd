@@ -14,11 +14,11 @@ where $X$ is the fixed effects design matrix, $\mu$ is the mean of the Poisson p
 
 Poisson regression is also appropriate for rate data, where the rate is a count by some measure of a unit, e.g. per year or per square kilometer. If we want to account for individual-level exposure time $t$ to a treatment, then we can include an offset term: $\E{Y \mid x} = \exp{\log{t} + X \cdot \alpha}$, where $\log{t}$ is referred to as the offset.
 
+{{< include /Examples/Statistical_Models/Poisson_Regression.qmd >}}
+
 
 ## Shortcomings {.unnumbered}
 Due to the constraints of the Poisson distribution, the Poisson regression assumes equidispersion - the mean and variance of $y$ are equal. This assumption is often violated in real-world data, where overdispersion (variance exceeding the mean) is common. If used incorrectly with overdispersed data, Poisson regression might present artificially small standard errors, leading to artificially small p-values for the regression coefficients and incorrect inference. When faced with overdispersion, two primary alternatives are available: the scaled Poisson regression, which adjusts the standard errors while maintaining the Poisson regression structure, or negative binomial regression (see @sec-Negative_Binomial_Regression), which explicitly models the overdispersion through an additional dispersion parameter.
-
-{{< include /Examples/Statistical_Models/Poisson_Regression.qmd >}}
 
 
 ## Scaled Poisson Regression {#sec-Scaled_Poisson_Regression}
@@ -30,15 +30,20 @@ where $\phi$ is typically estimated as the Pearson chi-squared statistic divided
 
 
 ## Robust Poisson Regression {#sec-Robust_Poisson_Regression}
-Robust Poisson regression addresses the equidispersion constraint by replacing the model-based variance of the estimated coefficients with a robust (sandwich) variance estimator. Like the scaled Poisson regression, this approach leaves the point estimates $\hat{\alpha}$ unchanged and only corrects their standard errors, but instead of applying a single global scaling factor $\phi$, it estimates the variance directly from the empirical variability of the data. This makes the resulting inference valid even when the mean-variance relationship of the Poisson distribution is misspecified. The robust variance of $\hat{\alpha}$ is given by the Huber-White sandwich estimator
+Robust Poisson regression addresses the equidispersion constraint by replacing the variance of the estimated coefficients with a robust  estimator - the sandwich estimator (see @#sec-Sandwich_Estimator). Similar to the scaled Poisson regression, the point estimates $\hat{\alpha}$ are unchanged and the approach only corrects standard errors. However, instead instead of applying a single global scaling factor $\phi$, the robust Poisson regression estimates the variance directly from the empirical variability of the data. This makes the resulting inference (see @sec-Inference) valid even when the mean-variance relationship of the Poisson distribution is misspecified. The robust variance of $\hat{\alpha}$ is given by the sandwich estimator
 $$
-\Var{\hat{\alpha}} = A^{-1} B A^{-1},
+\Var{\hat{\alpha}} = B^{-1} M B^{-1},
 $$
-where the "bread" $A$ is the expected information and the "meat" $B$ is the empirical outer product of the score contributions,
+where the "bread" $B$ and the "meat" $M$ are given by
 $$
-A = \sum_{i=1}^{n} \mu_i \, x_i x_i^\top, \quad B = \sum_{i=1}^{n} \left(y_i - \mu_i\right)^2 x_i x_i^\top.
+\begin{aligned}
+    B &= \sum_{i = 1}^{n} \mu_i x_i x_i^\top \\
+    M &= \sum_{i = 1}^{n} \left(y_i - \mu_i\right)^2 x_i x_i^\top
+\end{aligned}
 $$
-When the Poisson assumption holds exactly, $\E{(y_i - \mu_i)^2} = \mu_i$, so that $B \approx A$ and the sandwich estimator reduces to the usual model-based variance $A^{-1}$. When overdispersion is present, the squared residuals $(y_i - \mu_i)^2$ exceed $\mu_i$ on average, inflating $B$ and therefore producing larger, more honest standard errors.
+When the Poisson assumption holds exactly, $\E{(y_i - \mu_i)^2} = \mu_i$, so that $B \approx M$ and the sandwich estimator reduces to the usual variance $B^{-1}$. When overdispersion is present, the squared residuals $(y_i - \mu_i)^2$ exceed $\mu_i$ on average, inflating $M$ and therefore producing larger, more honest standard errors.
+
+{{< include /Examples/Statistical_Models/Poisson_Regression.qmd >}}
 
 
 ## Zero-Inflated Poisson Regression {#sec-Zero_Inflated_Poisson_Regression}
