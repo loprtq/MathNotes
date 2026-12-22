@@ -43,7 +43,7 @@ $$
 $$
 When the Poisson assumption holds exactly, $\E{(y_i - \mu_i)^2} = \mu_i$, so that $B \approx M$ and the sandwich estimator reduces to the usual variance $B^{-1}$. When overdispersion is present, the squared residuals $(y_i - \mu_i)^2$ exceed $\mu_i$ on average, inflating $M$ and therefore producing larger, more honest standard errors.
 
-{{< include /Examples/Statistical_Models/Poisson_Regression.qmd >}}
+{{< include /Examples/Statistical_Models/Robust_Poisson_Regression.qmd >}}
 
 
 ## Zero-Inflated Poisson Regression {#sec-Zero_Inflated_Poisson_Regression}
