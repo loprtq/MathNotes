@@ -50,6 +50,10 @@ bibliography:
   - Bibliography/articles.bib
   - Bibliography/books.bib
 
+filters:
+  - path: preamble/examples.lua
+    at: post-render
+
 format:
   html:
     theme: cosmo
