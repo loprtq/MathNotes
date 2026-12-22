@@ -18,6 +18,27 @@ pre code {
 }
 
 /* Math options */
+.math.display {
+  display: block;
+  overflow: auto hidden;
+}
+
+/* Keep wide equations from being centered past the scrollable start. */
+.math.display > mjx-container:not([width="full"]) {
+  width: max-content;
+  min-width: 100%;
+}
+
+.math.inline {
+  display: inline-flex;
+  max-width: 100%;
+  overflow: auto hidden;
+}
+
+/* Leave room for MathJax glyphs that extend past their advance width. */
+.math.inline > mjx-container {
+  padding-inline-end: .25em;
+}
 
 /* Table options */
 caption, .table-caption {
