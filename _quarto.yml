@@ -29,13 +29,9 @@ book:
 
     - part: Chapters/Survival_Analysis/Introduction.qmd
       chapters:
-        - Chapters/Survival_Analysis/Survival_Function.qmd
-        - Chapters/Survival_Analysis/Hazard_Function.qmd
-        - Chapters/Survival_Analysis/Censoring.qmd
-        - Chapters/Survival_Analysis/Truncation.qmd
         - Chapters/Survival_Analysis/Kaplan-Meier.qmd
         - Chapters/Survival_Analysis/Cox.qmd
-        - Chapters/Survival_Analysis/Competing_Risk.qmd
+        - Chapters/Survival_Analysis/Win_Ratio.qmd
 
     - part: Chapters/Time_Series/Introduction.qmd
       chapters:
@@ -59,6 +55,19 @@ format:
     theme: cosmo
     toc: true
     css: styles.css
+    tbl-cap-location: bottom
+    include-after-body:
+      text: |
+        <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          document.querySelectorAll("figcaption.quarto-float-caption").forEach(function (el) {
+            el.innerHTML = el.innerHTML.replace(
+              /(Table|Figure)\&nbsp;(\d+):/,
+              "<strong>$1\&nbsp;$2:</strong>"
+            );
+          });
+        });
+        </script>
     page-layout: full
     grid:
       body-width: 1200px
