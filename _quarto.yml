@@ -54,7 +54,8 @@ format:
   html:
     theme: cosmo
     toc: true
-    css: styles.css
+    css: assets/styles.css
+    include-after-body: assets/inline-math-scroll.html
     page-layout: full
     grid:
       body-width: 1200px

@@ -30,13 +30,16 @@ pre code {
 }
 
 .math.inline {
+  display: inline;
+}
+
+.math.inline.math-scroll {
   display: inline-flex;
   max-width: 100%;
   overflow: auto hidden;
 }
 
-/* Leave room for MathJax glyphs that extend past their advance width. */
-.math.inline > mjx-container {
+.math.inline.math-scroll > mjx-container {
   padding-inline-end: .25em;
 }
 
