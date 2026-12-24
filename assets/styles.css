@@ -17,6 +17,16 @@ pre code {
   border-radius: 4px;
 }
 
+div.example.callout.callout-note {
+  padding: 0;
+  border-left-color: #2B6CB0;
+}
+
+div.example.callout.callout-note > .callout-header,
+div.example.callout.callout-note > .callout-collapse {
+  background-color: #F8F9FA;
+}
+
 /* Math options */
 .math.display {
   display: block;
