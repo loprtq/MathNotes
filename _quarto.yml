@@ -17,7 +17,9 @@ book:
 
     - part: Chapters/Probability/Introduction.qmd
       chapters:
+        - Chapters/Probability/Combinatorics.qmd
         - Chapters/Probability/Stochastic_Variables.qmd
+        - Chapters/Probability/Copulas.qmd
 
     - part: Chapters/Statistical_Models/Introduction.qmd
       chapters:
@@ -44,7 +46,9 @@ book:
     - references.qmd
 
   appendices: 
-    - Chapters/Probability/APP-Stochastic_Variables.qmd
+    - Chapters/Probability/APP-Discrete_Stochastic_Variables.qmd
+    - Chapters/Probability/APP-Continuous_Stochastic_Variables.qmd
+    - Chapters/Probability/APP-Copulas.qmd
 
 bibliography:
   - Bibliography/articles.bib
