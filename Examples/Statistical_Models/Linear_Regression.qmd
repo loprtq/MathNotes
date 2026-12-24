@@ -1,31 +1,33 @@
-:::{#exm-Linear_Regression_Simple}
+:::{#exm-Linear_Regression}
 :::{.panel-tabset}
 ## Data
 ```{r}
-#| eval: false
-#| echo: true
+#| eval: true
+#| echo: false
 #| warning: false
 ## Packages
 library(dplyr)
 library(mmrm)
+library(knitr)
 
 # Data
-mmrm::bcva_data %>%
-  dplyr::rename_with(toupper) %>%
-  dplyr::slice_head(n = 15)
+mmrm::bcva_data |>
+  dplyr::rename_with(toupper) |>
+  dplyr::slice_head(n = 15) |>
+  knitr::kable()
 ```
 
 ## R
 ```{r}
-#| eval: false
-#| echo: true
+#| eval: true
+#| echo: false
 #| warning: false
 ## Packages
 library(tidyverse)
 library(mmrm)
 
 # Data
-data <- mmrm::bcva_data %>%
+data <- mmrm::bcva_data |>
   dplyr::rename_with(toupper)
 
 # Model
@@ -35,12 +37,12 @@ lm_fit <- stats::lm(BCVA_CHG ~ VISITN + BCVA_BL, data = data)
 broom::tidy(lm_fit, conf.int = TRUE, conf.level = 0.95)
 
 # Plot
-data %>%
+data |>
   ggplot2::ggplot(aes(x = VISITN, y = BCVA_CHG)) +
   ggplot2::geom_point() +
   ggplot2::labs(x = "Visit Number", y = "Change in BCVA") +
   ggplot2::geom_line(
-    data = data %>%
+    data = data |>
       dplyr::mutate(predicted = predict(lm_fit)),
     aes(x = VISITN, y = predicted),
     color = "blue"
