@@ -142,7 +142,7 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../assets/styles.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -406,7 +406,7 @@ y = X \cdot \alpha + Z \cdot \beta + \varepsilon.
 <p>Moreover, estimation of linear mixed models is computationally more demanding than linear regression, particularly for large datasets with complex random effects structures. The maximum likelihood estimation requires iterative optimization algorithms that may fail to converge or converge to local maxima rather than global maxima. Additionally, linear mixed models assume that random effects and errors are Gaussian distributed. While the model is relatively robust to moderate departures from this assumption, severe violations can affect the validity of inference, particularly for small sample sizes.</p>
 <p>Furthermore, the interpretation of fixed effects in linear mixed models can be more nuanced than in linear regression, as they represent population-averaged effects conditional on the random effects. This distinction becomes important when making predictions or interpreting the magnitude of covariate effects.</p>
 <div id="exm-Linear_Mixed_Model_Simple" class="theorem example callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-target="#exm-Linear_Mixed_Model_Simple-contents" data-bs-toggle="collapse" aria-label="Toggle example" aria-controls="exm-Linear_Mixed_Model_Simple-contents" aria-expanded="false">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-target="#exm-Linear_Mixed_Model_Simple-contents" aria-expanded="false" data-bs-toggle="collapse" aria-label="Toggle example" aria-controls="exm-Linear_Mixed_Model_Simple-contents">
 <div class="callout-title-container flex-fill">
 <span class="theorem-title"><strong>Example 6.1</strong></span>
 </div>
@@ -547,6 +547,44 @@ Note
 </section>
 
 </main> <!-- /main -->
+<script>
+(() => {
+  let updateScheduled = false;
+  const observedParents = new WeakSet();
+  const resizeObserver = new ResizeObserver(scheduleUpdate);
+
+  function update() {
+    document.querySelectorAll(".math.inline").forEach((math) => {
+      const mathJax = math.querySelector(":scope > mjx-container");
+      const parent = math.parentElement;
+      if (!mathJax || !parent) return;
+
+      if (!observedParents.has(parent)) {
+        resizeObserver.observe(parent);
+        observedParents.add(parent);
+      }
+
+      const overflows = mathJax.getBoundingClientRect().width > parent.clientWidth + 1;
+      math.classList.toggle("math-scroll", overflows);
+    });
+  }
+
+  function scheduleUpdate() {
+    if (updateScheduled) return;
+    updateScheduled = true;
+    requestAnimationFrame(() => {
+      updateScheduled = false;
+      update();
+    });
+  }
+
+  const mutationObserver = new MutationObserver(scheduleUpdate);
+  mutationObserver.observe(document.body, { childList: true, subtree: true });
+  window.addEventListener("resize", scheduleUpdate);
+  document.fonts?.ready.then(scheduleUpdate);
+  scheduleUpdate();
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

@@ -142,7 +142,7 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../assets/styles.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -388,7 +388,7 @@ window.Quarto = {
 \end{aligned}
 \]</span> where <span class="math inline">\(F_T\)</span> is the CIF and <span class="math inline">\(f_T\)</span> the pdf of <span class="math inline">\(T\)</span>. One of the proporties of the survival function is that it is monotonically decreasing, i.e.&nbsp;<span class="math inline">\(S(t_2) \leq S(t_1)\)</span> for all <span class="math inline">\(t_1 \geq t_2\)</span>.</p>
 <div id="exm-Survival_Function" class="theorem example callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" aria-label="Toggle example" aria-expanded="false" aria-controls="exm-Survival_Function-contents" data-bs-target="#exm-Survival_Function-contents">
+<div class="callout-header d-flex align-content-center collapsed" aria-expanded="false" data-bs-target="#exm-Survival_Function-contents" data-bs-toggle="collapse" aria-label="Toggle example" aria-controls="exm-Survival_Function-contents">
 <div class="callout-title-container flex-fill">
 <span class="theorem-title"><strong>Example 8.1 (Survival Function)</strong></span>
 </div>
@@ -437,6 +437,44 @@ window.Quarto = {
 
 
 </main> <!-- /main -->
+<script>
+(() => {
+  let updateScheduled = false;
+  const observedParents = new WeakSet();
+  const resizeObserver = new ResizeObserver(scheduleUpdate);
+
+  function update() {
+    document.querySelectorAll(".math.inline").forEach((math) => {
+      const mathJax = math.querySelector(":scope > mjx-container");
+      const parent = math.parentElement;
+      if (!mathJax || !parent) return;
+
+      if (!observedParents.has(parent)) {
+        resizeObserver.observe(parent);
+        observedParents.add(parent);
+      }
+
+      const overflows = mathJax.getBoundingClientRect().width > parent.clientWidth + 1;
+      math.classList.toggle("math-scroll", overflows);
+    });
+  }
+
+  function scheduleUpdate() {
+    if (updateScheduled) return;
+    updateScheduled = true;
+    requestAnimationFrame(() => {
+      updateScheduled = false;
+      update();
+    });
+  }
+
+  const mutationObserver = new MutationObserver(scheduleUpdate);
+  mutationObserver.observe(document.body, { childList: true, subtree: true });
+  window.addEventListener("resize", scheduleUpdate);
+  document.fonts?.ready.then(scheduleUpdate);
+  scheduleUpdate();
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

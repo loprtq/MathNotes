@@ -107,7 +107,7 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../assets/styles.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -402,6 +402,44 @@ Tip&nbsp;1: Probability Arithmetics
 </section>
 
 </main> <!-- /main -->
+<script>
+(() => {
+  let updateScheduled = false;
+  const observedParents = new WeakSet();
+  const resizeObserver = new ResizeObserver(scheduleUpdate);
+
+  function update() {
+    document.querySelectorAll(".math.inline").forEach((math) => {
+      const mathJax = math.querySelector(":scope > mjx-container");
+      const parent = math.parentElement;
+      if (!mathJax || !parent) return;
+
+      if (!observedParents.has(parent)) {
+        resizeObserver.observe(parent);
+        observedParents.add(parent);
+      }
+
+      const overflows = mathJax.getBoundingClientRect().width > parent.clientWidth + 1;
+      math.classList.toggle("math-scroll", overflows);
+    });
+  }
+
+  function scheduleUpdate() {
+    if (updateScheduled) return;
+    updateScheduled = true;
+    requestAnimationFrame(() => {
+      updateScheduled = false;
+      update();
+    });
+  }
+
+  const mutationObserver = new MutationObserver(scheduleUpdate);
+  mutationObserver.observe(document.body, { childList: true, subtree: true });
+  window.addEventListener("resize", scheduleUpdate);
+  document.fonts?.ready.then(scheduleUpdate);
+  scheduleUpdate();
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

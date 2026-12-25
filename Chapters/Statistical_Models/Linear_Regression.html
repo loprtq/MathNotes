@@ -142,7 +142,7 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../assets/styles.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -380,7 +380,7 @@ y = X \cdot \alpha + \varepsilon
 <h2 class="unnumbered anchored" data-anchor-id="shortcomings">Shortcomings</h2>
 <p>That does not mean that the linear regression does not have its shortcomings. Firstly, the assumption of a linear relationship between the response- and exploratory variable(s). This might not be correct for some data. Even if the data assumes a linear relationship, if outliers of the response variable have a dispropotionate influence on the fixed effects, then these fixed effects might be misleading. Secondly, similar to other statistical models, the linear regression does not handle missing data very well, and some preprocessing techniques might have to be applied to ensure reliable results. Moreover, when including too many exploratory variables with respect to the data size, the linear regression is prone to overfitting, reducing the generalisation of the fit. The addition of more exploratory variables are also only additive, meaning that it is not able to handle more complex relationships between the response- and exploratory variable(s). Furthermore, the errors in the linear regression are assumed to be Gaussian (see <a href="../Probability/APP-Stochastic_Variables.html#sec-Gaussian_Stochastic_Variable" class="quarto-xref"><span>Section A.9</span></a>) with constant variance. Devations from this can affect the confidence intervals, and thus some hypotheses that depend on this assumption.</p>
 <div id="exm-Linear_Regression_Simple" class="theorem example callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" aria-expanded="false" aria-controls="exm-Linear_Regression_Simple-contents" aria-label="Toggle example" data-bs-toggle="collapse" data-bs-target="#exm-Linear_Regression_Simple-contents">
+<div class="callout-header d-flex align-content-center collapsed" aria-label="Toggle example" aria-expanded="false" data-bs-toggle="collapse" aria-controls="exm-Linear_Regression_Simple-contents" data-bs-target="#exm-Linear_Regression_Simple-contents">
 <div class="callout-title-container flex-fill">
 <span class="theorem-title"><strong>Example 5.1</strong></span>
 </div>
@@ -454,6 +454,44 @@ run;</code></pre>
 </section>
 
 </main> <!-- /main -->
+<script>
+(() => {
+  let updateScheduled = false;
+  const observedParents = new WeakSet();
+  const resizeObserver = new ResizeObserver(scheduleUpdate);
+
+  function update() {
+    document.querySelectorAll(".math.inline").forEach((math) => {
+      const mathJax = math.querySelector(":scope > mjx-container");
+      const parent = math.parentElement;
+      if (!mathJax || !parent) return;
+
+      if (!observedParents.has(parent)) {
+        resizeObserver.observe(parent);
+        observedParents.add(parent);
+      }
+
+      const overflows = mathJax.getBoundingClientRect().width > parent.clientWidth + 1;
+      math.classList.toggle("math-scroll", overflows);
+    });
+  }
+
+  function scheduleUpdate() {
+    if (updateScheduled) return;
+    updateScheduled = true;
+    requestAnimationFrame(() => {
+      updateScheduled = false;
+      update();
+    });
+  }
+
+  const mutationObserver = new MutationObserver(scheduleUpdate);
+  mutationObserver.observe(document.body, { childList: true, subtree: true });
+  window.addEventListener("resize", scheduleUpdate);
+  document.fonts?.ready.then(scheduleUpdate);
+  scheduleUpdate();
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

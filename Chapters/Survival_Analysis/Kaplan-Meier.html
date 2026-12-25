@@ -142,7 +142,7 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../assets/styles.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -416,7 +416,7 @@ window.Quarto = {
 <h3 data-number="12.0.3" class="anchored" data-anchor-id="no-loss-to-follow-up"><span class="header-section-number">12.0.3</span> No Loss to Follow-up</h3>
 <p>Ideally, all individuals should be followed until they experience the event or reach the end of the study period. While the Kaplan-Meier method can handle censoring, excessive loss to follow-up can reduce precision and potentially introduce bias.</p>
 <div id="exm-Kaplan_Meier" class="theorem example callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" aria-controls="exm-Kaplan_Meier-contents" aria-expanded="false" aria-label="Toggle example" data-bs-target="#exm-Kaplan_Meier-contents" data-bs-toggle="collapse">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-target="#exm-Kaplan_Meier-contents" aria-controls="exm-Kaplan_Meier-contents" data-bs-toggle="collapse" aria-expanded="false" aria-label="Toggle example">
 <div class="callout-title-container flex-fill">
 <span class="theorem-title"><strong>Example 12.1 (Kaplan-Meier estimator)</strong></span>
 </div>
@@ -466,6 +466,44 @@ window.Quarto = {
 </section>
 
 </main> <!-- /main -->
+<script>
+(() => {
+  let updateScheduled = false;
+  const observedParents = new WeakSet();
+  const resizeObserver = new ResizeObserver(scheduleUpdate);
+
+  function update() {
+    document.querySelectorAll(".math.inline").forEach((math) => {
+      const mathJax = math.querySelector(":scope > mjx-container");
+      const parent = math.parentElement;
+      if (!mathJax || !parent) return;
+
+      if (!observedParents.has(parent)) {
+        resizeObserver.observe(parent);
+        observedParents.add(parent);
+      }
+
+      const overflows = mathJax.getBoundingClientRect().width > parent.clientWidth + 1;
+      math.classList.toggle("math-scroll", overflows);
+    });
+  }
+
+  function scheduleUpdate() {
+    if (updateScheduled) return;
+    updateScheduled = true;
+    requestAnimationFrame(() => {
+      updateScheduled = false;
+      update();
+    });
+  }
+
+  const mutationObserver = new MutationObserver(scheduleUpdate);
+  mutationObserver.observe(document.body, { childList: true, subtree: true });
+  window.addEventListener("resize", scheduleUpdate);
+  document.fonts?.ready.then(scheduleUpdate);
+  scheduleUpdate();
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
