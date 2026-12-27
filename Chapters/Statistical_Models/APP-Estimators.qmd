@@ -19,6 +19,7 @@
 The maximum likelihood estimator (MLE) is obtained by maximizing the (log-)likelihood function with respect to the parameter of interest.
 
 ### Restricted Maximum Likelihood {#sec-Restricted_Maximum_Likelihood_Estimation}
+The restricted maximum likelihood (REML) estimator is a modification of the MLE. The REML estimator accounts for the loss of degrees of freedom due to the estimation of fixed effects. It is particularly useful in linear mixed models (see @sec-Linear_Mixed_Models), where it provides unbiased estimates of variance components.
 
 
 ## Sandwich Estimator {#sec-Sandwich_Estimator}
@@ -33,8 +34,8 @@ The sandwich estimator and its components are given by
 $$
 \begin{aligned}
     S(\theta) &= B(\theta)^{-1} \cdot M(\theta) \cdot B(\theta)^{-1} \\
-    B(\theta) &= \E{-\frac{\partial^2}{\partial \theta^2} \ell(\theta)} \\
-    M(\theta) &= \Var{\frac{\partial}{\partial \theta} \ell(\theta)}
+    B(\theta) &= \E{-\frac{\partial^2}{\partial \theta^2} \loglik{\theta}} \\
+    M(\theta) &= \Var{\frac{\partial}{\partial \theta} \loglik{\theta}}
 \end{aligned}
 $$
 

@@ -39,12 +39,12 @@ $$
 Under this assumption, the marginal distribution of the response variable $y$ is also Gaussian with mean $X \cdot \alpha$ and covariance matrix $V = ZDZ^\top + R$. This would mean that the likelihood function can be expressed as
 $$
 \begin{aligned}
-    \mathcal{L}(\alpha, D, R \mid y) = \frac{1}{(2\pi)^{n/2} \sqrt{\det{V}}} \cdot \exp{-\frac{1}{2} (y - X\alpha)^\top V^{-1} (y - X\alpha)}
+    \lik{\alpha, D, R \mid y} = \frac{1}{(2\pi)^{n/2} \sqrt{\det{V}}} \cdot \exp{-\frac{1}{2} (y - X\alpha)^\top V^{-1} (y - X\alpha)}
 \end{aligned}
 $$ {#eq-LMM_Likelihood}
 with the log-likelihood function given by
 $$
-\ell(\alpha, D, R \mid y) = -\frac{n}{2} \log{2\pi} - \frac{1}{2} \left(\log{\det{V}} + (y - X\alpha)^\top V^{-1} (y - X\alpha)\right)
+\loglik{\alpha, D, R \mid y} = -\frac{n}{2} \log{2\pi} - \frac{1}{2} \left(\log{\det{V}} + (y - X\alpha)^\top V^{-1} (y - X\alpha)\right)
 $$ {#eq-LMM_Log-Likelihood}
 
 ### Estimation of Fixed Effects {#sec-LMM_Estimation_Fixed_Effects}
@@ -58,7 +58,7 @@ $$ {#eq-LMM_Estimation_Fixed_Effects}
 Begin with @eq-LMM_Log-Likelihood and differentiate with regards to $\alpha$ and set it equal to 0. The goal is then to isolate $\alpha$ to derive 
 $$
 \begin{align*}
-    \frac{\partial}{\partial \alpha} \ell(\alpha, D, R \mid y) &= 0\\
+    \frac{\partial}{\partial \alpha} \loglik{\alpha, D, R \mid y} &= 0\\
     \left(X^\top V^{-1}\left(y - X \cdot \alpha\right)\right) &= 0 \\
     X^\top V^{-1} y - X^\top V^{-1} X \cdot \alpha &= 0 \\
     &\Downarrow \\
@@ -70,7 +70,7 @@ $$
 where
 $$
 \begin{align*}
-    \frac{\partial}{\partial \alpha} \ell(\alpha, D, R \mid y) &= \frac{\partial}{\partial \alpha} \left(-\frac{n}{2} \log{2\pi} - \frac{1}{2}\left(\log{\det{V}}\right) - \frac{1}{2}\left((y - X\alpha)^\top V^{-1} (y - X\alpha)\right)\right) \\
+    \frac{\partial}{\partial \alpha} \loglik{\alpha, D, R \mid y} &= \frac{\partial}{\partial \alpha} \left(-\frac{n}{2} \log{2\pi} - \frac{1}{2}\left(\log{\det{V}}\right) - \frac{1}{2}\left((y - X\alpha)^\top V^{-1} (y - X\alpha)\right)\right) \\
     &= -\frac{\partial}{\partial \alpha}\frac{n}{2} \log{2\pi} - \frac{\partial}{\partial \alpha}\frac{1}{2}\left(\log{\det{V}}\right) - \frac{\partial}{\partial \alpha}\frac{1}{2}\left((y - X\alpha)^\top V^{-1} (y - X\alpha)\right) \\
     &= -0 - 0 - \frac{\partial}{\partial \alpha}\frac{1}{2}\left(y^\top V^{-1} y - 2\alpha^\top X^\top V^{-1} y + \alpha^\top X^\top V^{-1} X\alpha\right) \\
     &= -\frac{\partial}{\partial \alpha}\frac{1}{2}y^\top V^{-1} y + \frac{\partial}{\partial \alpha}\frac{1}{2} \cdot 2\alpha^\top X^\top V^{-1} y - \frac{\partial}{\partial \alpha}\frac{1}{2}\alpha^\top X^\top V^{-1} X\alpha \\
@@ -83,7 +83,7 @@ $$
 #### Maximum Likelihood Estimation {#sec-LMM_Estimation_Covariance_Parameters_MLE}
 To estimate the covariance parameters, the maximum likelihood estimation (MLE) approach can be used. This involves maximizing the profile log-likelihood function
 $$
-\ell_{\text{profile}}\left(D, R \mid y\right) \approx -\frac{1}{2} \log{\det{V}} - \frac{1}{2} (y - X\hat{\alpha})^\top V^{-1} (y - X\hat{\alpha})
+\logliksym_{\text{profile}}\left(D, R \mid y\right) \approx -\frac{1}{2} \log{\det{V}} - \frac{1}{2} (y - X\hat{\alpha})^\top V^{-1} (y - X\hat{\alpha})
 $$
 where $\hat{\alpha}$ is the estimate of the fixed effects obtained from the previous step. However, it is important to note that MLE can lead to biased estimates of the covariance parameters, particularly when the number of fixed effects $p$ is large relative to the sample size $n$. This bias arises because MLE does not account for the loss of degrees of freedom due to the estimation of fixed effects.
 

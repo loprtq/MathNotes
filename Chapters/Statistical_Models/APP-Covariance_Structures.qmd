@@ -18,17 +18,17 @@ The Toeplitz structure assumes that the correlation between observations depends
 This structure is more flexible than compound symmetry as it allows correlations to decrease (or change) with increasing time lag, which is often more realistic for longitudinal data. For $n$ time points, the Toeplitz structure requires $n$ parameters (one variance and $n-1$ unique correlations for each lag). While more flexible than compound symmetry, it can still be parsimonious compared to the unstructured covariance. The Toeplitz structure is particularly appropriate when measurements are equally spaced in time and the correlation pattern is expected to depend primarily on the temporal distance between observations.
 
 
-## ARMA(p, q) {#sec-ARMA_Covariance_Structures}
+## Autoregressive Moving Average {#sec-ARMA_Covariance_Structures}
 The ARMA (see @sec-ARMA) covariance structure combines AR and MA components (see following subsections) to model temporal dependencies. This structure is based on time series methodology (see @sec-Time_Series) and is particularly suited for longitudinal data where observations are correlated in a way that decays with time in a specific pattern.
 
 This covariance structure requires $p + q + 1$ parameters, making it more parsimonious than unstructured or Toeplitz structures while still capturing complex temporal correlation patterns. The ARMA structure is appropriate when the underlying process follows autoregressive or moving average dynamics, which enables modeling both short-term and long-term dependencies efficiently.
 
-### AR(p) {#sec-AR_Covariance_Structures}
+### Autoregressive {#sec-AR_Covariance_Structures}
 The AR (see @sec-AR) covariance structure is a special case of ARMA where $q = 0$. It assumes that each observation is a linear combination of the previous $p$ observations plus random noise. The correlation between observations decays according to the autoregressive parameters, typically showing exponential decay with increasing lag.
 
 The covariance structure requires $p + 1$ parameters. When $p = 1$ it requires two parameters, and is particularly popular as it captures the common pattern where recent observations are more strongly correlated than distant ones. This general covariance structure is appropriate when observations are influenced primarily by their recent observations. Examples of this can be found in financial systems and  biological processes.
 
-### MA(q) {#sec-MA_Covariance_Structures}
+### Moving Average {#sec-MA_Covariance_Structures}
 The MA (see @sec-MA) covariance structure is a special case of ARMA where $p = 0$. It assumes that each observation is affected by the current random shock plus a weighted average of the previous $q$ random shocks. Unlike the AR structure, the MA structure implies that correlations become exactly zero beyond lag $q$.
 
 The covariance structure requires $q + 1$ parameters. This covariance structure is appropriate when observations are influenced by short-term random fluctuations that persist for only a limited number of time periods. This general covariance structure can be useful when modeling measurement error or when observations are affected by transient factors that do not have long-lasting effects. The distinct cutoff in correlation at lag $q$ distinguishes it from AR structures, where correlations decay gradually.
