@@ -45,7 +45,7 @@ $$
 \end{aligned}
 $$ {#eq-Expected_Value}
 
-For a series of stochastic variables $X_1, X_2,\dots, X_n$, the sum of the expected values is the same as the expected value of the sum of stochastic variables - $\sum_{i = 1}^n\E{X_i} = \E{\sum_{i=1}^n X_i}$.
+For a series of stochastic variables $X_1, X_2, \dots, X_n$, the sum of the expected values is the same as the expected value of the sum of stochastic variables - $\sum_{i = 1}^n\E{X_i} = \E{\sum_{i = 1}^n X_i}$.
 
 If the two stochastic variables $X$ and $Y$ are independent, then $\E{X \cdot Y} = \E{X} \cdot \E{Y}$.
 
@@ -103,14 +103,14 @@ $$
 $$ {#eq-Covariance}
 
 ::: {.callout-tip collapse = true title = "Covariance Properties" #tip-Covariance_Properties}
+For the stochastic variables $X$ and $Y$, and constants $a$, $b$ and $c$, the following properties hold
 $$
 \begin{aligned}
     \Cov{X, X} &= \Var{X} \\
     \Cov{X, Y} &= \Cov{Y, X} \\
     \Var{X + Y} &= \Var{X} + \Var{Y} + 2 \cdot \Cov{X, Y} \\
     \Var{a \cdot X + b \cdot Y} &= a^2 \cdot \Var{X} + b^2 \cdot \Var{Y} + 2 \cdot a \cdot b \cdot \Cov{X, Y} \\
-    \Cov{a \cdot X + b, c \cdot Y + d} &= a \cdot c \cdot \Cov{X, Y} \\
-
+    \Cov{a \cdot X + b, c \cdot Y + d} &= a \cdot c \cdot \Cov{X, Y}
 \end{aligned}
 $$
 :::
