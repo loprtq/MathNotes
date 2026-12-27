@@ -40,6 +40,7 @@ book:
     - part: Chapters/Time_Series/Introduction.qmd
       chapters:
         - Chapters/Time_Series/ARMA.qmd
+        - Chapters/Time_Series/APP-Time_Series.qmd
 
   appendices: 
     - Chapters/Probability/APP-Stochastic_Variables.qmd

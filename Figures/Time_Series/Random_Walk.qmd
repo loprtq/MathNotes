@@ -3,6 +3,8 @@
 #| echo: false
 #| warning: false
 #| fig-cap: Simulated random walk.
+set.seed(625)
+
 # Packages
 library(ggplot2)
 
