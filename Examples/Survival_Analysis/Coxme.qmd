@@ -1,11 +1,11 @@
 :::{#exm-Coxme}
 ## Mixed Effects Cox model
-Continuing with the example of the Cox proportional hazards model from @exm-Cox, we can extend the model to include random effects (see @sex-Random_Effects).
+Continuing with the example of the Cox proportional hazards model from @exm-Cox, we can extend the model to include random effects (see @sec-Random_Effects).
 
 :::{.panel-tabset}
 ## R
 ```{r}
-#| eval: false
+#| eval: true
 #| echo: true
 #| warning: false
 # Packages
