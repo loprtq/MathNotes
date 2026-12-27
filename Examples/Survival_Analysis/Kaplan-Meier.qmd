@@ -4,13 +4,13 @@
 :::{.panel-tabset}
 ## R
 ```{r}
-#| eval: false
+#| eval: true
 #| echo: true
 #| warning: false
 # Packages
 library(dplyr)
 library(survival)
-library(survminer)
+library(ggplot2)
 
 # Data
 data_f <- survival::lung |>
@@ -22,11 +22,26 @@ data_f <- survival::lung |>
 # * status == 1: event, status == 0: censored
 KM_fit <- survival::survfit(survival::Surv(time, status == 1) ~ 1, data_f)
 
-## Coefficients
-summary(KM_fit)
-
 # Plot
-survminer::ggsurvplot(KM_fit, conf.int = TRUE, data = data_f)
+KM_summary <- summary(KM_fit, conf.int = 0.95)
+KM_data <- data.frame(
+    time = KM_summary[["time"]],
+    surv = KM_summary[["surv"]],
+    lower = KM_summary[["lower"]],
+    upper = KM_summary[["upper"]]
+)
+
+ggplot2::ggplot(KM_data, ggplot2::aes(x = time, y = surv)) +
+    ggplot2::geom_ribbon(
+        ggplot2::aes(ymin = lower, ymax = upper),
+        alpha = 0.2
+    ) +
+    ggplot2::geom_step(linewidth = 0.8) +
+    ggplot2::labs(
+        x = "Time",
+        y = "Survival probability"
+    ) +
+    ggplot2::theme_minimal()
 ```
 :::
 :::
