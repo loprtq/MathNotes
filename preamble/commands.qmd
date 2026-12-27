@@ -14,7 +14,9 @@ $$
 \newcommand{\Cor}[1]{\operatorname{Cor}\left[#1\right]}
 
 % Statistical Models
+\newcommand{\liksym}{\mathcal{L}}
 \newcommand{\lik}[1]{\mathcal{L}\left(#1\right)}
+\newcommand{\logliksym}{\ell}
 \newcommand{\loglik}[1]{\ell\left(#1\right)}
 
 % Calculus
