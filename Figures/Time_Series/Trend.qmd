@@ -17,6 +17,6 @@ data <- datasets::AirPassengers |>
 ggplot2::ggplot(data = data, aes(x = x, y = y)) +
   ggplot2::geom_line() +
   ggplot2::theme_minimal() +
-  ggplot2::xlab(label = "Time") +
-  ggplot2::ylab(label = "AirPassengers: Trend Component")
+  ggplot2::xlab(label = "Time (year)") +
+  ggplot2::ylab(label = "Trend Component")
 ```
