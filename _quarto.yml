@@ -21,12 +21,11 @@ book:
 
     - part: Chapters/Statistical_Models/Introduction.qmd
       chapters:
+        - Chapters/Statistical_Models/Covariance_Structures.qmd
         - Chapters/Statistical_Models/Logistic_Regression.qmd
         - Chapters/Statistical_Models/Linear_Regression.qmd
         - Chapters/Statistical_Models/Linear_Mixed_Model.qmd
-        - Chapters/Statistical_Models/Mixed_Model_for_Repeated_Measures.qmd
         - Chapters/Statistical_Models/Non-linear_Mixed_Model.qmd
-        - Chapters/Statistical_Models/Covariance_Structures.qmd
 
     - part: Chapters/Survival_Analysis/Introduction.qmd
       chapters:
@@ -47,24 +46,29 @@ bibliography:
   - Bibliography/articles.bib
   - Bibliography/books.bib
 
+filters:
+  - path: preamble/examples.lua
+    at: post-render
+
 format:
   html:
     theme: cosmo
     toc: true
-    css: styles.css
+    css: assets/styles.css
     tbl-cap-location: bottom
     include-after-body:
-      text: |
-        <script>
-        document.addEventListener("DOMContentLoaded", function () {
-          document.querySelectorAll("figcaption.quarto-float-caption").forEach(function (el) {
-            el.innerHTML = el.innerHTML.replace(
-              /(Table|Figure)\&nbsp;(\d+):/,
-              "<strong>$1\&nbsp;$2:</strong>"
-            );
+      - text: |
+          <script>
+          document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll("figcaption.quarto-float-caption").forEach(function (el) {
+              el.innerHTML = el.innerHTML.replace(
+                /(Table|Figure)\&nbsp;(\d+):/,
+                "<strong>$1\&nbsp;$2:</strong>"
+              );
+            });
           });
-        });
-        </script>
+          </script>
+      - assets/inline-math-scroll.html
     page-layout: full
     grid:
       body-width: 1200px

@@ -1,0 +1,59 @@
+/* Section headers */
+h2 {
+  border-bottom: none !important;
+  padding-bottom: 0 !important; 
+}
+
+/* Code blocks */
+pre code {
+  line-height: 1;
+}
+
+/* Example environments */
+.example {
+  background-color: #F8F9FA;
+  border-left: 3px solid #2B6CB0;
+  padding: 1em 1.25em;
+  border-radius: 4px;
+}
+
+div.example.callout.callout-note {
+  padding: 0;
+  border-left-color: #2B6CB0;
+}
+
+div.example.callout.callout-note > .callout-header,
+div.example.callout.callout-note > .callout-collapse {
+  background-color: #F8F9FA;
+}
+
+/* Math options */
+.math.display {
+  display: block;
+  overflow: auto hidden;
+}
+
+/* Keep wide equations from being centered past the scrollable start. */
+.math.display > mjx-container:not([width="full"]) {
+  width: max-content;
+  min-width: 100%;
+}
+
+.math.inline {
+  display: inline;
+}
+
+.math.inline.math-scroll {
+  display: inline-flex;
+  max-width: 100%;
+  overflow: auto hidden;
+}
+
+.math.inline.math-scroll > mjx-container {
+  padding-inline-end: .25em;
+}
+
+/* Table options */
+caption, .table-caption {
+  text-align: left;
+}
