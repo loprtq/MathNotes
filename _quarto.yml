@@ -10,19 +10,10 @@ book:
   sidebar:
     title: "MathNotes"
     search: true
+  repo-url: https://github.com/loprtq/MathNotes
   
   chapters:
     - index.qmd
-
-    - part: Chapters/Calculus/Introduction.qmd
-      chapters:
-        - Chapters/Calculus/Differential.qmd
-        - Chapters/Calculus/Differential_Equations.qmd
-        - Chapters/Calculus/Integration.qmd
-        
-    - part: Chapters/Linear_Algebra/Introduction.qmd
-      chapters:
-        - Chapters/Linear_Algebra/Matrix.qmd
 
     - part: Chapters/Probability/Introduction.qmd
       chapters:
@@ -30,21 +21,13 @@ book:
         - Chapters/Probability/Stochastic_Variables.qmd
         - Chapters/Probability/Copulas.qmd
 
-    - part: "Data Science"
-      chapters:
-        - Chapters/Data_Science/Statistical_Power.qmd
-        - Chapters/Data_Science/Missing_Data.qmd
-        - Chapters/Data_Science/Causality.qmd
-        - Chapters/Data_Science/Bootstrap.qmd
-
     - part: Chapters/Statistical_Models/Introduction.qmd
       chapters:
+        - Chapters/Statistical_Models/Covariance_Structures.qmd
         - Chapters/Statistical_Models/Logistic_Regression.qmd
         - Chapters/Statistical_Models/Linear_Regression.qmd
         - Chapters/Statistical_Models/Linear_Mixed_Model.qmd
-        - Chapters/Statistical_Models/Mixed_Model_for_Repeated_Measures.qmd
         - Chapters/Statistical_Models/Non-linear_Mixed_Model.qmd
-        - Chapters/Statistical_Models/Covariance_Structures.qmd
 
     - part: Chapters/Survival_Analysis/Introduction.qmd
       chapters:
@@ -59,26 +42,28 @@ book:
     - part: Chapters/Time_Series/Introduction.qmd
       chapters:
         - Chapters/Time_Series/ARMA.qmd
-        
-    - part: Chapters/Spatial_Statistics/Introduction.qmd
-      chapters:
-        - Chapters/Spatial_Statistics/Summary_Statistics.qmd
+
+    - references.qmd
 
   appendices: 
     - Chapters/Probability/APP-Discrete_Stochastic_Variables.qmd
     - Chapters/Probability/APP-Continuous_Stochastic_Variables.qmd
     - Chapters/Probability/APP-Copulas.qmd
 
-reference-section-title: "References"
 bibliography:
   - Bibliography/articles.bib
   - Bibliography/books.bib
+
+filters:
+  - path: preamble/examples.lua
+    at: post-render
 
 format:
   html:
     theme: cosmo
     toc: true
-    css: styles.css
+    css: assets/styles.css
+    include-after-body: assets/inline-math-scroll.html
     page-layout: full
     grid:
       body-width: 1200px
