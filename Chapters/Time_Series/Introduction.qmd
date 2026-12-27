@@ -11,17 +11,17 @@ The key challenge when working with time series data is to indetify patterns (tr
 ## Autocovariance Function {#sec-Autocovariance_Function}
 Building upon the concepts introduced in @sec-Covariance, the autocovariance function expands this concept to time series data. The autocovariance function measures the covariance between observations at different time points. For a time series $\{X_t\}$, the autocovariance at lag $h$ is defined as:
 $$
-\gamma(h) = \Cov{X_t, X_{t + h}} = \E{(X_t - \mu)(X_{t + h} - \mu)}
+\ACV{h} = \Cov{X_t, X_{t + h}} = \E{(X_t - \mu)(X_{t + h} - \mu)}
 $$ {#eq-Autocovariance}
-where $\mu = \E{X_t}$ is the mean of the process. Note that $\gamma(0) = \Var{X_t}$, and for stationary processes, $\gamma(h) = \gamma(-h)$.
+where $\mu = \E{X_t}$ is the mean of the process. Note that $\ACV{0} = \Var{X_t}$, and for stationary processes, $\ACV{h} = \ACV{-h}$.
 
 
 ## Autocorrelation Function {#sec-Autocorrelation_Function}
 The autocorrelation function (ACF) is the normalized version of the autocovariance function:
 $$
-\rho(h) = \frac{\gamma(h)}{\gamma(0)} = \frac{\Cov{X_t, X_{t + h}}}{\Var{X_t}}
+\ACF{h} = \frac{\ACV{h}}{\ACV{0}} = \frac{\Cov{X_t, X_{t + h}}}{\Var{X_t}}
 $$ {#eq-Autocorrelation_Function}
-The ACF always satisfies $\rho(0) = 1$ and $\abs{\rho(h)} \leq 1$ for all $h$. The ACF is crucial for identifying patterns in time series data and is commonly used in model diagnostics for @sec-ARMA models.
+The ACF always satisfies $\ACF{0} = 1$ and $\abs{\ACF{h}} \leq 1$ for all $h$. The ACF is crucial for identifying patterns in time series data and is commonly used in model diagnostics for @sec-ARMA models.
 
 :::: {.columns}
 ::: {.column width = "50%"}
@@ -72,7 +72,7 @@ $$
 where $\mu_t$ is a deterministic function of time (e.g., linear $\mu_t = \alpha + \beta t$ or polynomial), and $\epsilon_t$ is a stationary process.
 
 #### Stochastic Trend {#sec-Stochastic_Trend}
-A stochastic trend arises when the series follows a random walk or unit root process:
+A stochastic trend arises when the series follows a random walk (see @sec-Random_Walk) or unit root process:
 $$
 X_t = X_{t - 1} + \epsilon_t
 $$

@@ -19,7 +19,7 @@ AR models are commonly estimated using ordinary least squares (OLS) or Yule-Walk
 
 
 ## MA(q) {#sec-MA}
-The moving average model of order $q$, denoted $\MA{q}$, expresses the current value of a time series as a linear combination of the current and previous $q$ error terms. MA models are useful when short-term shocks (random disturbances) have temporary effects that decay after a few periods - e.g. a sudden change in stock prices due to news. The MA(q) model is defined as:
+The moving average model of order $q$, denoted $\MA{q}$, expresses the current value of a time series as a linear combination of the current and previous $q$ error terms. MA models are useful when short-term shocks (random disturbances) have temporary effects that decay after a few periods - e.g. a sudden change in stock prices due to news. The $\MA{q}$ model is defined as:
 $$
 X_t = \sum_{i = 1}^{q} \theta_i \epsilon_{t - i} + \epsilon_t
 $$
@@ -30,7 +30,7 @@ In this equation, $\theta_1, \dots, \theta_q$ are moving average coefficients an
 An $\MA{q}$ process is always stationary because it is a finite linear combination of white noise terms.
 
 ### Identification {#sec-Identification_MA}
-The autocorrelation function (ACF) of an $\MA{q}$ process cuts off after lag $q$, meaning that $\rho(h) = 0$ for all $h > q$. This property is commonly used to identify the order of an MA process.
+The autocorrelation function (ACF) of an $\MA{q}$ process cuts off after lag $q$, meaning that $\ACF{h} = 0$ for all $h > q$. This property is commonly used to identify the order of an MA process.
 
 
 ## ARMA(p, q) {#sec-ARMA}

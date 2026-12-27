@@ -27,6 +27,8 @@ $$
 \newcommand{\abs}[1]{\left|#1\right|}
 
 % Time Series models
+\newcommand{\ACV}[1]{\gamma\left(#1\right)}
+\newcommand{\ACF}[1]{\rho\left(#1\right)}
 \newcommand{\AR}[1]{\operatorname{AR}\left(#1\right)}
 \newcommand{\MA}[1]{\operatorname{MA}\left(#1\right)}
 \newcommand{\ARMA}[1]{\operatorname{ARMA}\left(#1\right)}
