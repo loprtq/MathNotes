@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-443eaf9834ebe2c720ce12e6a162015f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-9ee81937415c911c40984753316f8488.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -388,7 +388,7 @@ window.Quarto = {
 \end{aligned}
 \]</span> where <span class="math inline">\(F_T\)</span> is the CIF and <span class="math inline">\(f_T\)</span> the pdf of <span class="math inline">\(T\)</span>. One of the proporties of the survival function is that it is monotonically decreasing, i.e.&nbsp;<span class="math inline">\(S(t_2) \leq S(t_1)\)</span> for all <span class="math inline">\(t_1 \geq t_2\)</span>.</p>
 <div id="exm-Survival_Function" class="theorem example callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" aria-expanded="false" data-bs-target="#exm-Survival_Function-contents" data-bs-toggle="collapse" aria-label="Toggle example" aria-controls="exm-Survival_Function-contents">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-target="#exm-Survival_Function-contents" aria-controls="exm-Survival_Function-contents" aria-expanded="false" data-bs-toggle="collapse" aria-label="Toggle example">
 <div class="callout-title-container flex-fill">
 <span class="theorem-title"><strong>Example 8.1 (Survival Function)</strong></span>
 </div>
@@ -401,6 +401,8 @@ window.Quarto = {
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Packages</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
@@ -416,6 +418,7 @@ window.Quarto = {
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    dplyr<span class="sc">::</span><span class="fu">mutate_at</span>(<span class="at">.vars =</span> <span class="fu">c</span>(<span class="st">"inst"</span>, <span class="st">"status"</span>, <span class="st">"sex"</span>), <span class="at">.funs =</span> as.factor)</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </div>
 </div>
