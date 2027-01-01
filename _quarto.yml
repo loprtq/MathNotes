@@ -58,6 +58,8 @@ format:
   html:
     theme: cosmo
     toc: true
+    code-fold: true
+    code-summary: "Show code"
     css: assets/styles.css
     include-after-body: assets/inline-math-scroll.html
     page-layout: full
